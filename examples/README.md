@@ -1,7 +1,7 @@
 # Looped generations (baseline)
 
 Ten baseline generations (Qwen3.5-0.8B, thinking mode, recommended sampling parameters, 16,384-token budget) on
-`data/loop_dev.jsonl` problems. None of them finished, so none gave an answer. The first five end in verbatim
+problems from the MATH training split. None of them finished, so none gave an answer. The first five end in verbatim
 repetition; the last five keep reasoning in circles without exact repetition (the more common case). Full texts
 and statistics are in [`looped_responses.jsonl`](looped_responses.jsonl).
 

@@ -1,6 +1,6 @@
 """Grade answers and compute the metrics.
 
-    python starter/score.py runs/mine/loop_test.jsonl --baseline baseline/loop_test.jsonl.gz
+    python starter/score.py runs/mine/math500.jsonl --baseline baseline/math500.jsonl.gz
 
 A sample is graded on its final answer only: the last \\boxed{...} after </think>. A sample that never closes its
 thinking block (it ran out of tokens) has no answer and counts as wrong. Answers are compared with math-verify, so

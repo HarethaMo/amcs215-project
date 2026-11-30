@@ -1,14 +1,14 @@
 """Run Qwen3.5-0.8B in thinking mode on a set of math problems (with vLLM), grade the answers and print the metrics.
 
-    # baseline on a test set (the defaults are the baseline settings)
-    python starter/generate.py --data data/loop_test.jsonl --out runs/baseline/loop_test.jsonl
+    # baseline on MATH-500 (the defaults are the baseline settings)
+    python starter/generate.py --data data/math500.jsonl --out runs/baseline/math500.jsonl
 
-    # quick check on a few dev problems
-    python starter/generate.py --data data/loop_dev.jsonl --out runs/smoke/loop_dev.jsonl --limit 8 --n 1 --max-new-tokens 4096
+    # quick check on a few problems
+    python starter/generate.py --data data/math500.jsonl --out runs/smoke/math500.jsonl --limit 8 --n 1 --max-new-tokens 4096
 
     # your own checkpoint or sampling parameters, compared with our baseline
-    python starter/generate.py --data data/loop_test.jsonl --out runs/mine/loop_test.jsonl \
-        --model path/to/checkpoint --temperature 0.6 --baseline baseline/loop_test.jsonl.gz
+    python starter/generate.py --data data/math500.jsonl --out runs/mine/math500.jsonl \
+        --model path/to/checkpoint --temperature 0.6 --baseline baseline/math500.jsonl.gz
 
 The output has one JSON line per sample: the problem, the response (thinking + answer), the number of generated
 tokens, the finish reason ("stop", or "length" if it ran out of tokens), the extracted answer and whether it is correct.
@@ -43,7 +43,7 @@ def main():
     p.add_argument("--presence-penalty", type=float, default=1.5)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--limit", type=int, help="only use the first N problems")
-    p.add_argument("--baseline", help="baseline generations for a paired comparison, e.g. baseline/loop_test.jsonl.gz")
+    p.add_argument("--baseline", help="baseline generations for a paired comparison, e.g. baseline/math500.jsonl.gz")
     args = p.parse_args()
 
     from vllm import LLM, SamplingParams

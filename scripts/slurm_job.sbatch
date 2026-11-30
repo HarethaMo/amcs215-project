@@ -1,5 +1,5 @@
 #!/bin/bash
-# Example Slurm job (adapt the resources to your cluster): runs both test sets, k = 2 samples, 16,384 tokens.
+# Example Slurm job (adapt the resources to your cluster): runs MATH-500 with k = 2 samples and 16,384 tokens.
 # Extra arguments are passed to starter/generate.py (your checkpoint, sampling parameters, ...).
 #   sbatch scripts/slurm_job.sbatch baseline
 #   sbatch scripts/slurm_job.sbatch my_sft --model checkpoints/my_sft
@@ -14,6 +14,4 @@ source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate amcs215
 export PYTHONNOUSERSITE=1
 NAME=$1; shift
-for SET in loop_test math500; do
-  python starter/generate.py --data data/$SET.jsonl --out runs/$NAME/$SET.jsonl --baseline baseline/$SET.jsonl.gz "$@"
-done
+python starter/generate.py --data data/math500.jsonl --out runs/$NAME/math500.jsonl --baseline baseline/math500.jsonl.gz "$@"
