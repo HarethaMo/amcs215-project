@@ -70,7 +70,7 @@ Every number must be reproducible with the code you hand in. Add a short list of
 ## Setup
 
 ```bash
-git clone <this repository> amcs215-project && cd amcs215-project
+git clone https://github.com/HarethaMo/amcs215-project.git amcs215-project && cd amcs215-project
 conda create -n amcs215 python=3.12 -y && conda activate amcs215
 pip install -r requirements.txt
 python starter/generate.py --data data/math500.jsonl --limit 8 --out runs/smoke/math500.jsonl   # smoke test
