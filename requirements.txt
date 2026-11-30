@@ -1,0 +1,20 @@
+# Tested with Python 3.12 and CUDA 12 drivers.
+torch==2.10.0
+transformers==5.8.0
+# Fast batched generation
+vllm==0.19.1
+accelerate>=1.10
+datasets>=4.0
+# Answer checking (LaTeX/sympy-aware equivalence)
+math-verify[antlr4_13_2]==0.8.0
+# Fine-tuning (LoRA / SFT / DPO / GRPO). flash-linear-attention provides Triton kernels for the Gated DeltaNet
+# layers in transformers: faster, less memory, and finite fp16 gradients (the pure-PyTorch fallback gives NaNs in fp16).
+peft>=0.17
+trl>=1.0
+flash-linear-attention==0.6.0
+# Analysis and plotting
+numpy
+pandas
+matplotlib
+tqdm
+jupyter
